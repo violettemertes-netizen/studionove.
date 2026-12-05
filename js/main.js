@@ -329,16 +329,17 @@ function initContactForm() {
     }
 
     try {
-      const response = await fetch(`https://formsubmit.co/ajax/${STUDIO_EMAIL}`, {
+      const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
         },
         body: JSON.stringify({
-          _subject: `Nouveau projet — ${payload.businessName}`,
-          _template: 'table',
-          _replyto: payload.email,
+          access_key: '260666d4-2db0-4265-bd60-a5313c24b75b' ,
+          subject: `Nouveau projet - ${payload.businessName}`,
+          from_name: payload.fullName ,
+          email: payload.email,
           Nom: payload.fullName,
           Établissement: payload.businessName,
           Email: payload.email,
@@ -362,11 +363,9 @@ function initContactForm() {
       form.reset();
       Object.keys(fields).forEach((key) => setFieldState(fields[key].el, ''));
     } catch {
-      window.location.href = mailtoUrl;
       showStatus(
-        `Votre messagerie s’ouvre, ${payload.fullName}.`,
-        `L’envoi automatique n’a pas pu aboutir — votre message pré-rempli est prêt à être envoyé directement à ${STUDIO_EMAIL}.`,
-        mailtoUrl
+        'Envoi impossible',
+        `une erreur est survenue lors de l'envoi. Vous pouvez aussi nous ecriré directement à ${STUDIO_EMAIL}.`,
       );
     } finally {
       if (submitBtn) {
